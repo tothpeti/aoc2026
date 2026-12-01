@@ -1,3 +1,7 @@
 /target
-
 .idea
+
+### Make AoC team members happy
+inputs
+inputs/*
+inputs/
