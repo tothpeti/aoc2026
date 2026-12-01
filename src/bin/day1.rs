@@ -9,7 +9,7 @@ pub fn solve_part1(data: &Vec<i64>) -> i64 {
         .k_largest_by(3, |(k1, v1), (k2, v2)| {
             v1.cmp(v2).then_with(|| k2.cmp(k1))
         })
-        .fold(1, |acc, (id, _) | { acc * id })
+        .fold(1, |acc, (id, _)| acc * id)
 }
 
 pub fn solve_part2(data: &Vec<i64>) -> i64 {
@@ -19,7 +19,7 @@ pub fn solve_part2(data: &Vec<i64>) -> i64 {
         .k_smallest_by(3, |(k1, v1), (k2, v2)| {
             v1.cmp(v2).then_with(|| k2.cmp(k1))
         })
-        .fold(1, |acc, (id, _) | { acc * id })
+        .fold(1, |acc, (id, _)| acc * id)
 }
 
 fn build_occurrence_map(data: &[i64]) -> HashMap<i64, i64> {
