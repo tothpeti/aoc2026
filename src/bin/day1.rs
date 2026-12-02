@@ -26,7 +26,9 @@ fn build_occurrence_map(data: &[i64]) -> HashMap<i64, i64> {
     let mut occurrence_map = HashMap::new();
 
     for x in data {
-        *occurrence_map.entry(*x).or_insert(0) += 1
+        let _ = *occurrence_map.entry(*x)
+            .and_modify(|d| { *d += 1 })
+            .or_insert(0);
     }
 
     occurrence_map
